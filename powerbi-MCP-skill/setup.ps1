@@ -2,7 +2,7 @@
 # Usage: .\setup.ps1
 # After running, set your token in ~/.claude/settings.json
 
-$McpDir = "$env:USERPROFILE\.claude\powerbi-rest-mcp"
+$McpDir = "$env:USERPROFILE\.claude\powerbi-MCP-skill"
 $SettingsFile = "$env:USERPROFILE\.claude\settings.json"
 
 Write-Host "Installing Power BI REST MCP server..."

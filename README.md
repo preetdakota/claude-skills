@@ -25,16 +25,11 @@ curl -o ~/.claude/skills/pbip-query.md \
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
 Invoke-WebRequest `
-  -Uri "https://raw.githubusercontent.com/DakotaApps/claude-skills/main/pbip-query.md" `
+  -Uri "https://raw.githubusercontent.com/PreetKhaturia/claude-skills/main/pbip-query.md" `
   -OutFile "$env:USERPROFILE\.claude\skills\pbip-query.md"
 ```
 
 After running, restart Claude Code — the skill loads automatically in every session.
-
-**Windows — clone MCP server**
-```powershell
-git clone https://github.com/PreetKhaturia/claude-skills.git
-```
 
 ---
 
@@ -42,22 +37,22 @@ git clone https://github.com/PreetKhaturia/claude-skills.git
 
 MCP servers connect Claude to live Power BI data. Each person installs once and sets their own OAuth token.
 
-| Server | Description |
+| Folder | Description |
 |---|---|
-| `powerbi-rest-mcp` | Run live DAX queries against any published Power BI dataset |
+| `powerbi-MCP-skill` | Run live DAX queries against any published Power BI dataset |
 
-### Install: Power BI REST MCP
+### Install: powerbi-MCP-skill
 
-**What it gives you:** Ask Claude questions like "What is total USD MM for 2024?" and get live numbers from the published Investment model (or any other dataset you point it at).
+**What it gives you:** Ask Claude questions like "What is total USD MM for 2024?" and get live numbers from any published Power BI dataset.
 
 **Requirements:** Node.js 18+, an OAuth token for Power BI
 
 #### Windows (PowerShell)
 
 ```powershell
-# 1. Clone the repo (or just download the powerbi-rest-mcp folder)
+# 1. Clone the repo
 git clone https://github.com/PreetKhaturia/claude-skills.git
-cd claude-skills\powerbi-rest-mcp
+cd claude-skills\powerbi-MCP-skill
 
 # 2. Run setup
 .\setup.ps1
@@ -76,7 +71,7 @@ az account get-access-token `
 ```bash
 # 1. Clone the repo
 git clone https://github.com/PreetKhaturia/claude-skills.git
-cd claude-skills/powerbi-rest-mcp
+cd claude-skills/powerbi-MCP-skill
 
 # 2. Run setup
 bash setup.sh
@@ -98,7 +93,7 @@ After setup, `~/.claude/settings.json` will contain:
 "powerbi-rest-mcp": {
   "type": "stdio",
   "command": "node",
-  "args": ["~/.claude/powerbi-rest-mcp/index.js"],
+  "args": ["C:\\Users\\YourName\\.claude\\powerbi-MCP-skill\\index.js"],
   "env": {
     "POWERBI_TOKEN": "PASTE_YOUR_TOKEN_HERE",
     "POWERBI_WORKSPACE": "Investment",
@@ -108,7 +103,7 @@ After setup, `~/.claude/settings.json` will contain:
 ```
 
 - Set `POWERBI_WORKSPACE` and `POWERBI_DATASET` to any workspace/dataset name you want as the default.
-- You can use workspace/dataset names (not just GUIDs) — the server resolves them automatically.
+- You can use plain names (not GUIDs) — the server resolves them automatically.
 - Tokens expire after ~1 hour. Refresh with the `az` command above and update `settings.json`.
 
 ### Available Tools (via Claude)
@@ -130,9 +125,9 @@ After setup, `~/.claude/settings.json` will contain:
 3. Open a PR
 
 ### Adding a New MCP Server
-1. Create a folder under `mcp-servers/` with `index.js`, `package.json`, `setup.ps1`, `setup.sh`
+1. Create a new folder with `index.js`, `package.json`, `setup.ps1`, `setup.sh`
 2. Add it to the MCP Servers table above
 3. Open a PR
 
 ### Updating an Existing Item
-Edit the file and open a PR. Team members re-run the setup command to get the latest version.
+Edit the file and open a PR. Team members re-run the install command to get the latest version.

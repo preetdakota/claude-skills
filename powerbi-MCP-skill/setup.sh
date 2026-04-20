@@ -3,7 +3,7 @@
 # Usage: bash setup.sh
 # After running, set your token in ~/.claude/settings.json
 
-MCP_DIR="$HOME/.claude/powerbi-rest-mcp"
+MCP_DIR="$HOME/.claude/powerbi-MCP-skill"
 SETTINGS_FILE="$HOME/.claude/settings.json"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
