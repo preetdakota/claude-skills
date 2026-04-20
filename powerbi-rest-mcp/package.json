@@ -1,0 +1,18 @@
+{
+  "name": "powerbi-rest-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for running live DAX queries against published Power BI datasets via the REST API.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "node-fetch": "^3.3.2"
+  }
+}
