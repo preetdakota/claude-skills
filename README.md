@@ -18,7 +18,7 @@ Skills load automatically into every Claude Code session after install.
 ```bash
 mkdir -p ~/.claude/skills
 curl -o ~/.claude/skills/pbip-query.md \
-  https://raw.githubusercontent.com/DakotaApps/claude-skills/main/pbip-query.md
+  https://raw.githubusercontent.com/PreetKhaturia/claude-skills/main/pbip-query.md
 ```
 
 **Windows (PowerShell)**
@@ -30,6 +30,11 @@ Invoke-WebRequest `
 ```
 
 After running, restart Claude Code — the skill loads automatically in every session.
+
+**Windows — clone MCP server**
+```powershell
+git clone https://github.com/PreetKhaturia/claude-skills.git
+```
 
 ---
 
@@ -51,7 +56,7 @@ MCP servers connect Claude to live Power BI data. Each person installs once and 
 
 ```powershell
 # 1. Clone the repo (or just download the powerbi-rest-mcp folder)
-git clone https://github.com/DakotaApps/claude-skills.git
+git clone https://github.com/PreetKhaturia/claude-skills.git
 cd claude-skills\powerbi-rest-mcp
 
 # 2. Run setup
@@ -70,7 +75,7 @@ az account get-access-token `
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/DakotaApps/claude-skills.git
+git clone https://github.com/PreetKhaturia/claude-skills.git
 cd claude-skills/powerbi-rest-mcp
 
 # 2. Run setup
