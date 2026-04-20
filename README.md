@@ -18,14 +18,14 @@ Skills load automatically into every Claude Code session after install.
 ```bash
 mkdir -p ~/.claude/skills
 curl -o ~/.claude/skills/pbip-query.md \
-  https://raw.githubusercontent.com/PreetKhaturia/claude-skills/main/pbip-query.md
+  https://raw.githubusercontent.com/preetdakota/claude-skills/main/pbip-query.md
 ```
 
 **Windows (PowerShell)**
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
 Invoke-WebRequest `
-  -Uri "https://raw.githubusercontent.com/PreetKhaturia/claude-skills/main/pbip-query.md" `
+  -Uri "https://raw.githubusercontent.com/preetdakota/claude-skills/main/pbip-query.md" `
   -OutFile "$env:USERPROFILE\.claude\skills\pbip-query.md"
 ```
 
@@ -51,7 +51,7 @@ MCP servers connect Claude to live Power BI data. Each person installs once and 
 
 ```powershell
 # 1. Clone the repo
-git clone https://github.com/PreetKhaturia/claude-skills.git
+git clone https://github.com/preetdakota/claude-skills.git
 cd claude-skills\powerbi-MCP-skill
 
 # 2. Run setup
@@ -70,7 +70,7 @@ az account get-access-token `
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/PreetKhaturia/claude-skills.git
+git clone https://github.com/preetdakota/claude-skills.git
 cd claude-skills/powerbi-MCP-skill
 
 # 2. Run setup
